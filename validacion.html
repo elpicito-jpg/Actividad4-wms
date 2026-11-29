@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pruebas, Interfaz y Validación de Formularios</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="barra-superior">
+    <h1>Pruebas Funcionales, Interfaz y Validación</h1>
+    <nav class="nav-principal" aria-label="Navegación principal">
+      <a href="index.html">Inicio y Flujo</a>
+      <a href="validacion.html" class="activo">Pruebas y Formulario</a>
+      <a href="demostracion.html">Despliegue y Video</a>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <section class="bloque">
+      <h2>Registro de Incidencia o Validación de Corto</h2>
+      <p class="subparrafo">
+        Completa todos los campos obligatorios y verifica el formato de correo con <code>@</code> antes de enviar el reporte.
+      </p>
+      <p>
+        Revisa cómo funcionan las <a href="https://developer.mozilla.org/es/docs/Web/API/Fetch_API/Using_Fetch" target="_blank" rel="noopener noreferrer">peticiones HTTP y APIs REST</a> y el diseño <a href="https://web.dev/learn/design" target="_blank" rel="noopener noreferrer">responsive web design</a> en distintas pantallas.
+      </p>
+
+      <form id="form-validacion" novalidate>
+        <div class="campo-form">
+          <label for="codigo-sku">Código SKU o Documento *</label>
+          <input type="text" id="codigo-sku" name="codigo-sku" placeholder="Ej. SKU-88412" />
+        </div>
+
+        <div class="campo-form">
+          <label for="correo-responsable">Correo del Responsable *</label>
+          <input type="email" id="correo-responsable" name="correo-responsable" placeholder="nombre@empresa.com" />
+        </div>
+
+        <div class="campo-form">
+          <label for="tipo-prueba">Tipo de Verificación *</label>
+          <select id="tipo-prueba" name="tipo-prueba">
+            <option value="">Selecciona una opción</option>
+            <option value="funcional">Prueba funcional de formulario y validación</option>
+            <option value="interfaz">Prueba de interfaz y responsive</option>
+            <option value="integracion">Prueba de integración frontend / API / BD</option>
+          </select>
+        </div>
+
+        <div class="campo-form">
+          <label for="descripcion-hallazgo">Descripción del Caso o Depuración *</label>
+          <textarea id="descripcion-hallazgo" name="descripcion-hallazgo" rows="3" placeholder="Describe el resultado esperado, error detectado o corrección aplicada"></textarea>
+        </div>
+
+        <button type="submit" class="btn-enviar">Validar y Registrar</button>
+      </form>
+
+      <div id="mensaje-validacion" class="mensaje-estado" role="alert" aria-live="polite"></div>
+
+      <h3>Pasos para depurar un fallo en pantalla</h3>
+      <ol>
+        <li>Reproducir el caso con datos válidos y luego con campos vacíos o correo sin <code>@</code>.</li>
+        <li>Inspeccionar consola, estilos y ancho en vista móvil o escritorio.</li>
+        <li>Corregir el fallo y volver a probar todo el flujo.</li>
+      </ol>
+
+      <h3>Criterios revisados en cada prueba</h3>
+      <ul>
+        <li>Mensajes claros cuando falta un dato obligatorio o el correo es inválido.</li>
+        <li>Textos legibles y botones accesibles sin desbordes laterales.</li>
+        <li>Coherencia entre la regla de negocio y los datos enviados.</li>
+      </ul>
+
+      <div class="caja-copia">
+        <span class="ruta-copiable" id="ejemplo-json">{"metodo":"POST","endpoint":"/api/validacion-cortos","estado":"OK"}</span>
+        <button type="button" class="btn-copiar" onclick="copiarTexto('ejemplo-json')">Copiar</button>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>Matriz de Pruebas y Depuración</h2>
+      <table class="tabla-rubrica">
+        <thead>
+          <tr>
+            <th>Categoría</th>
+            <th>Qué Comprueba</th>
+            <th>Resultado Esperado</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Funcionales</td>
+            <td>Campos obligatorios, formato de correo y envíos</td>
+            <td>Bloquea datos inválidos y confirma registros válidos</td>
+          </tr>
+          <tr>
+            <td>Interfaz y Responsive</td>
+            <td>Distribución visual, contraste y legibilidad</td>
+            <td>Sin cortes de texto ni superposiciones en pantallas pequeñas</td>
+          </tr>
+          <tr>
+            <td>Integración y APIs</td>
+            <td>Conexión entre vista, servicios JSON y base de datos</td>
+            <td>Respuestas coherentes con reglas del negocio</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="bloque">
+      <h2>Referencia Visual y Multimedia de Calidad</h2>
+      <div class="media-grid">
+        <div>
+          <img
+            src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcTC8Dp6EW7Mrq_5qdCwAjGh4Agr-rGcXipMirFWxHl0DGZ8ftWqncq67jDeOhoNmOG4fVn2vgBzwoovme8"
+            alt="Pantalla con código y resultados de pruebas aprobadas"
+            class="img-responsiva"
+          />
+          <p class="subparrafo">Verificación continua de reglas y casos antes de publicar nuevas versiones.</p>
+        </div>
+        <div>
+          <p class="subparrafo">Secuencia de sonido de prueba de alerta en interfaz:</p>
+          <audio controls preload="none">
+            <source src="https://actions.google.com/sounds/v1/alarms/digital_watch_alarm_long.ogg" type="audio/ogg" />
+            Tu navegador no soporta reproducción de audio HTML5.
+          </audio>
+          <p>Consulta la <a href="https://developer.mozilla.org/es/docs/Web/HTML/Element/input/email" target="_blank" rel="noopener noreferrer">documentación de validación en formularios</a> para reforzar controles de entrada.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie-pagina">
+    Electiva I — Diseño de Aplicaciones Web I | Actividad 4 (Entrega Individual)
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

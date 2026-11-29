@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Control Logístico WMS — Planeación, Cortos y Picking</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="barra-superior">
+    <h1>Control Logístico de Ola, Cortos y Pick &amp; Pass</h1>
+    <nav class="nav-principal" aria-label="Navegación principal">
+      <a href="index.html" class="activo">Inicio y Flujo</a>
+      <a href="validacion.html">Pruebas y Formulario</a>
+      <a href="demostracion.html">Despliegue y Video</a>
+    </nav>
+  </header>
+
+  <main class="contenedor">
+    <section class="bloque">
+      <h2>Operación de Picking y Reabastecimiento</h2>
+      <p class="subparrafo">
+        La planeación de ola organiza las órdenes de salida por ruta, prioridad y capacidad de surtido en centro de distribución.
+      </p>
+      <p class="subparrafo">
+        Cuando el inventario disponible en posición de picking no cubre la demanda, el sistema marca un corto y dispara el reabastecimiento antes de liberar el surtido.
+      </p>
+      <p>
+        Consulta cómo operan los servicios web sobre <a href="https://developer.mozilla.org/es/docs/Web/HTTP" target="_blank" rel="noopener noreferrer">HTTP</a> y las estructuras de intercambio en <a href="https://developer.mozilla.org/es/docs/Glossary/JSON" target="_blank" rel="noopener noreferrer">JSON</a> al integrar paneles operativos con bases de datos.
+      </p>
+
+      <h3>Secuencia de ejecución operativa</h3>
+      <ol>
+        <li>Generar la ola y asignar tareas de surtido según ruta y hora de despacho.</li>
+        <li>Detectar faltantes en ubicaciones de picking y priorizar reabastecimiento.</li>
+        <li>Ejecutar el picking y validar la transferencia en estaciones Pick &amp; Pass.</li>
+      </ol>
+
+      <h3>Puntos de control en piso</h3>
+      <ul>
+        <li>Disponibilidad real de inventario frente a reservas de ola.</li>
+        <li>Tiempos de respuesta entre captura de datos y actualización de estado.</li>
+        <li>Cierre limpio de cortos sin dejar tareas huérfanas.</li>
+      </ul>
+
+      <div class="caja-copia">
+        <span class="ruta-copiable" id="codigo-ola">OLA-BOG-20261129-01 | ZONA-PICK-A | ESTADO: VALIDACION_CORTOS</span>
+        <button type="button" class="btn-copiar" onclick="copiarTexto('codigo-ola')">Copiar</button>
+      </div>
+    </section>
+
+    <section class="bloque">
+      <h2>Comparativa de Herramientas y Almacenamiento</h2>
+      <table class="tabla-rubrica">
+        <thead>
+          <tr>
+            <th>Componente</th>
+            <th>Uso Principal</th>
+            <th>Ventaja en Operación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>PostgreSQL</td>
+            <td>Datos transaccionales y control de estados</td>
+            <td>Integridad referencial y consultas estructuradas</td>
+          </tr>
+          <tr>
+            <td>MongoDB</td>
+            <td>Registros flexibles y eventos de trazabilidad</td>
+            <td>Adaptación rápida a esquemas variables</td>
+          </tr>
+          <tr>
+            <td>GitHub</td>
+            <td>Control de versiones y despliegue de ramas</td>
+            <td>Historial de cambios y publicación continua</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="bloque">
+      <h2>Evidencia Visual y Multimedia</h2>
+      <div class="media-grid">
+        <div>
+          <img
+            src="https://encrypted-tbn1.gstatic.com/licensed-image?q=tbn:ANd9GcQRwk6jNuepTX-d3OtCdZSGndtO11a3E3S6utQcfvgDtrziGgWlG8OhkBlubBzeGAzFJg1o0vwC-D-xYME"
+            alt="Estibas con cajas de mercancía en pasillo de centro de distribución"
+            class="img-responsiva"
+          />
+          <p class="subparrafo">Organización de mercancía y pasillos en bodega para evitar cruces durante la ola.</p>
+        </div>
+        <div>
+          <p class="subparrafo">Audio de apoyo — Resumen de validación de cortos en turno:</p>
+          <audio controls preload="none">
+            <source src="https://actions.google.com/sounds/v1/alarms/beep_short.ogg" type="audio/ogg" />
+            Tu navegador no soporta reproducción de audio HTML5.
+          </audio>
+          <p>Aprende más sobre <a href="https://git-scm.com/book/es/v2" target="_blank" rel="noopener noreferrer">control de versiones con Git</a> para mantener trazabilidad de cambios.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie-pagina">
+    Electiva I — Diseño de Aplicaciones Web I | Actividad 4 (Entrega Individual)
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
