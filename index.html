@@ -29,11 +29,12 @@
         Consulta cómo operan los servicios web sobre <a href="https://developer.mozilla.org/es/docs/Web/HTTP" target="_blank" rel="noopener noreferrer">HTTP</a> y las estructuras de intercambio en <a href="https://developer.mozilla.org/es/docs/Glossary/JSON" target="_blank" rel="noopener noreferrer">JSON</a> al integrar paneles operativos con bases de datos.
       </p>
 
-      <h3>Secuencia de ejecución operativa</h3>
+      <h3>Flujo operativo en 4 etapas</h3>
       <ol>
-        <li>Generar la ola y asignar tareas de surtido según ruta y hora de despacho.</li>
-        <li>Detectar faltantes en ubicaciones de picking y priorizar reabastecimiento.</li>
-        <li>Ejecutar el picking y validar la transferencia en estaciones Pick &amp; Pass.</li>
+        <li><strong>Planeación de ola:</strong> agrupación de pedidos por ruta, ventana de despacho y capacidad de surtido.</li>
+        <li><strong>Detección de cortos:</strong> comparación de demanda frente a stock disponible en posición de picking.</li>
+        <li><strong>Reabastecimiento:</strong> generación de movimiento desde reserva hacia picking para cubrir el faltante.</li>
+        <li><strong>Validación Pick &amp; Pass:</strong> confirmación de surtido y transferencia limpia entre zonas sin tareas pendientes.</li>
       </ol>
 
       <h3>Puntos de control en piso</h3>
@@ -47,6 +48,29 @@
         <span class="ruta-copiable" id="codigo-ola">OLA-BOG-20261129-01 | ZONA-PICK-A | ESTADO: VALIDACION_CORTOS</span>
         <button type="button" class="btn-copiar" onclick="copiarTexto('codigo-ola', this)">Copiar</button>
       </div>
+    </section>
+
+    <section class="bloque" aria-labelledby="titulo-simulador-cortos">
+      <h2 id="titulo-simulador-cortos">Simulador Rápido de Validación de Cortos</h2>
+      <p>
+        Verifica si una referencia en ola requiere reabastecimiento antes de pasar a Pick &amp; Pass.
+      </p>
+      <form id="form-simulador-corto" novalidate>
+        <div class="campo-form">
+          <label for="sku-simulador">Código SKU o referencia</label>
+          <input type="text" id="sku-simulador" name="sku-simulador" placeholder="Ejemplo: SKU-FAR-104" autocomplete="off" />
+        </div>
+        <div class="campo-form">
+          <label for="demanda-ola">Demanda requerida en la ola (unidades)</label>
+          <input type="number" id="demanda-ola" name="demanda-ola" min="1" step="1" placeholder="Ejemplo: 50" />
+        </div>
+        <div class="campo-form">
+          <label for="stock-picking">Stock disponible en picking (unidades)</label>
+          <input type="number" id="stock-picking" name="stock-picking" min="0" step="1" placeholder="Ejemplo: 35" />
+        </div>
+        <button type="submit" class="btn-enviar">Evaluar estado de ola</button>
+      </form>
+      <div id="resultado-simulador" class="mensaje-estado" aria-live="polite"></div>
     </section>
 
     <section class="bloque">
