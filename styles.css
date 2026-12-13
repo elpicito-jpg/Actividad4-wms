@@ -2,10 +2,11 @@
   --bg-page: #f4f6f9;
   --bg-card: #ffffff;
   --text-main: #1b2430;
-  --text-muted: #4a5568;
+  --text-muted: #334155;
   --primary: #0f4c81;
   --primary-dark: #093256;
   --accent: #198754;
+  --focus-ring: #f59e0b;
   --error-bg: #fdecea;
   --error-text: #9b1c1c;
   --ok-bg: #e8f5e9;
@@ -44,6 +45,16 @@ a:hover {
   color: var(--primary-dark);
 }
 
+/* Foco visible con teclado (Tab / Shift+Tab) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
 .barra-superior {
   background-color: var(--primary-dark);
   color: #ffffff;
@@ -63,11 +74,11 @@ a:hover {
 }
 
 .nav-principal a {
-  color: #e2e8f0;
+  color: #f8fafc;
   text-decoration: none;
   padding: 6px 12px;
   border-radius: 4px;
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.16);
 }
 
 .nav-principal a:hover,
@@ -126,8 +137,15 @@ a:hover {
   background-color: #1d6fa5;
 }
 
+.tabla-responsiva {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .tabla-rubrica {
   width: 100%;
+  min-width: 560px;
   border-collapse: collapse;
   border: 3px solid #0f4c81;
   background-color: #eef4fa;
@@ -155,7 +173,7 @@ a:hover {
 
 .media-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   gap: 18px;
   align-items: start;
 }
@@ -183,7 +201,7 @@ a:hover {
 .campo-form textarea {
   width: 100%;
   padding: 9px 11px;
-  border: 1px solid #64748b;
+  border: 1px solid #475569;
   border-radius: 4px;
   font-size: 1rem;
   font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
@@ -230,4 +248,32 @@ a:hover {
   padding: 20px;
   color: var(--text-muted);
   font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .barra-superior {
+    padding: 14px 16px;
+  }
+
+  .barra-superior h1 {
+    font-size: 1.25rem;
+  }
+
+  .contenedor {
+    padding: 0 12px;
+    margin: 16px auto;
+  }
+
+  .bloque {
+    padding: 14px;
+  }
+
+  .caja-copia {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-copiar {
+    width: 100%;
+  }
 }
